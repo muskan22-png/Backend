@@ -16,6 +16,7 @@ import { RedisModules } from './common/redis/redis.module';
       envFilePath: '.env',
       isGlobal: true,
       
+
     }),
     ThrottlerModule.forRoot([
       {
