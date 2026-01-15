@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package maintainer;
+
+service MaintainerService {
+  rpc createMaintainer (CreateMaintainerRequest) returns (CreateMaintainerResponse){}
+  rpc getMaintainerByRole (GetMaintainerByRoleRequest) returns (GetMaintainerByRoleResponse){}
+}
+
+message CreateMaintainerRequest {
+  string name = 1;
+  string email = 2;
+  string phone_number = 3;
+  string role = 4;
+  string exam_board_ref_id = 5;
+  string adhar_card_number = 6;
+  string date_of_birth = 7;
+}
+
+message CreateMaintainerResponse {
+  int32 status = 1;
+  bool error = 2;
+  CreateMaintainer data = 3;
+  string message = 4;
+}
+
+message CreateMaintainer{
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string phoneNumber = 4;
+  string role = 5;
+  string status = 6;
+  string examBoardRefId = 7;
+  string privateKey = 8;
+  string adharCardNumber = 9;
+  string dateOfBirth = 10;
+}
+
+message GetMaintainerByRoleRequest{
+  string role = 1;
+}
+
+message GetMaintainerByRoleResponse {
+  int32 status = 1;
+  bool error = 2;
+  repeated Maintainers data = 3;
+  string message = 4;
+}
+
+message Maintainers {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string phoneNumber = 4;
+  string role = 5;
+  string status = 6;
+  string examBoardRefId = 7;
+  string privateKey = 8;
+  string adharCardNumber = 9;
+  string dateOfBirth = 10;
+}
