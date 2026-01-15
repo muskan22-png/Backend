@@ -112,6 +112,9 @@ async function bootstrap() {
       forbidNonWhitelisted: true
     })
   );
+  app.enableCors({
+    origin: '*', 
+  });
 
   console.log("SERVER IS UP...");
   /*Swagger start Integration*/
