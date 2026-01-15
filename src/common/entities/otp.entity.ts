@@ -5,12 +5,12 @@ import {
   ForeignKey,
   Model,
   Table,
-} from "sequelize-typescript";
-import { OtpModule } from "./otp-module.entity";
-import { Profiles } from "./profiles.entity";
+} from 'sequelize-typescript';
+import { OtpModule } from './otp-module.entity';
+import { User } from './user.entity';
 
 @Table({
-  tableName: "otps",
+  tableName: 'otps',
   timestamps: true,
   underscored: true,
 })
@@ -23,11 +23,12 @@ export class Otp extends Model {
   })
   id: string;
 
+  @ForeignKey(() => User)
   @Column({
     allowNull: false,
-    field: "profile_id",
+    field: 'user_id',
   })
-  profileId: string;
+  userId: string;
 
   @Column({
     allowNull: false,
@@ -37,40 +38,53 @@ export class Otp extends Model {
   @ForeignKey(() => OtpModule)
   @Column({
     allowNull: false,
-    field: "otp_module_id",
+    field: 'otp_module_id',
   })
   otpModuleId: string;
-
 
   @Column({
     type: DataType.INTEGER,
     defaultValue: 0,
-    field: "otp_retry_count",
+    field: 'otp_retry_count',
   })
   otpRetryCount: number;
 
   @Column({
     type: DataType.DATE,
-    field: "created_at",
+    field: 'expires_at',
+    allowNull: true,
+  })
+  expiresAt: Date;
+
+  @Column({
+    type: DataType.BOOLEAN,
+    defaultValue: false,
+    field: 'is_used',
+  })
+  isUsed: boolean;
+
+  @Column({
+    type: DataType.DATE,
+    field: 'created_at',
     defaultValue: new Date(),
   })
   createdAt: string;
 
   @Column({
     type: DataType.DATE,
-    field: "updated_at",
+    field: 'updated_at',
     defaultValue: new Date(),
   })
   updatedAt: string;
   @BelongsTo(() => OtpModule, {
-    foreignKey: "otp_module_id",
-    as: "otpModule",
+    foreignKey: 'otp_module_id',
+    as: 'otpModule',
   })
   OtpModule: OtpModule;
 
-  @BelongsTo(() => Profiles, {
-    foreignKey: "profile_id",
-    as: "profiles",
+  @BelongsTo(() => User, {
+    foreignKey: 'user_id',
+    as: 'user',
   })
-  maintainer: Profiles;
+  user: User;
 }

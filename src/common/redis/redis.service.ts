@@ -4,7 +4,7 @@ import { Injectable } from "@nestjs/common";
 @Injectable()
 export class MyService {
   clientInternal: any;
-  constructor(private readonly redisService: RedisService) { }
+  constructor(private readonly redisService: RedisService) {}
 
   async setValue(
     key: string,
@@ -24,6 +24,7 @@ export class MyService {
     const res = await client.hget(key, field);
     return res;
   }
+
   async getValues(key: string): Promise<any> {
     const client = this.redisService.getClient();
     const res = await client.hgetall(key);

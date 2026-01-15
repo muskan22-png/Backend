@@ -3,8 +3,8 @@ syntax = "proto3";
 package admin;
 
 service AdminService {
-  rpc findAdminOne (AdminById) returns (Admin){}
-  rpc findAdminMany (stream AdminById) returns (stream Admin){}
+  rpc FindAdminOne (AdminById) returns (Admin);
+  rpc FindAdminMany (stream AdminById) returns (stream Admin);
 }
 
 message AdminById {

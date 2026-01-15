@@ -4,7 +4,7 @@ import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 import { decodeToken } from "src/common/util/utility";
 import { ROLE } from "src/constants/enums";
-import { ContributorService } from "src/api/contributor/contributor.service"; // ✅ Adjust path
+ // ✅ Adjust path
 import { MyService as RedisService } from "../../redis/redis.service";
 
 @Injectable()
@@ -13,7 +13,7 @@ export class ContributorJwtStrategy extends PassportStrategy(
   "contributor"
 ) {
   constructor(
-    private readonly contributorService: ContributorService,
+   
     private readonly redisService: RedisService
   ) {
     super({
@@ -49,17 +49,17 @@ export class ContributorJwtStrategy extends PassportStrategy(
       }
 
       // ✅ Verify the contributor exists
-      const contributor = await this.contributorService.findOneById(payload.id);
-      if (!contributor) {
-        return done(null, false, { message: "Contributor not found" });
-      }
+      // const contributor = await this.contributorService.findOneById(payload.id);
+      // if (!contributor) {
+      //   return done(null, false, { message: "Contributor not found" });
+      // }
 
-      // ✅ Ensure this user has the correct role
-      if (payload.role !== ROLE.CONTRIBUTOR) {
-        return done(null, false, {
-          message: "Forbidden: Insufficient permissions",
-        });
-      }
+      // // ✅ Ensure this user has the correct role
+      // if (payload.role !== ROLE.CONTRIBUTOR) {
+      //   return done(null, false, {
+      //     message: "Forbidden: Insufficient permissions",
+      //   });
+      // }
 
       // ✅ Return payload (attached as req.user)
       return done(null, payload);

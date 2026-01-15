@@ -4,13 +4,13 @@ import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 import { decodeToken } from "src/common/util/utility";
 import { ROLE } from "src/constants/enums";
-import { CenterService } from "src/api/center/center.service"; // make sure this path is correct
+// make sure this path is correct
 import { MyService as RedisService } from "../../redis/redis.service";
 
 @Injectable()
 export class CenterJwtStrategy extends PassportStrategy(Strategy, "center") {
   constructor(
-    private readonly centerService: CenterService,
+    // private readonly centerService: CenterService,
     private readonly redisService: RedisService
   ) {
     super({
@@ -34,29 +34,29 @@ export class CenterJwtStrategy extends PassportStrategy(Strategy, "center") {
       }
 
       // Redis token presence check
-      const userId = decodedToken?.id;
-      const role = decodedToken.role;
-      const redisKey = `${userId}-${role}-token`;
-      const cached = await this.redisService.get(redisKey);
-      if (!cached) {
-        throw new UnauthorizedException("Invalid or expired token");
-      }
-      if (cached !== token) {
-        throw new UnauthorizedException("Token mismatch");
-      }
+      // const userId = decodedToken?.id;
+      // const role = decodedToken.role;
+      // const redisKey = `${userId}-${role}-token`;
+      // const cached = await this.redisService.get(redisKey);
+      // if (!cached) {
+      //   throw new UnauthorizedException("Invalid or expired token");
+      // }
+      // if (cached !== token) {
+      //   throw new UnauthorizedException("Token mismatch");
+      // }
 
-      // Verify the center user exists
-      const centerUser = await this.centerService.findOneById(payload.id);
-      if (!centerUser) {
-        return done(null, false, { message: "Center user not found" });
-      }
+      // // Verify the center user exists
+      // const centerUser = await this.centerService.findOneById(payload.id);
+      // if (!centerUser) {
+      //   return done(null, false, { message: "Center user not found" });
+      // }
 
-      // Ensure the JWT role matches the required CENTER role
-      if (payload.role !== ROLE.CENTER) {
-        return done(null, false, {
-          message: "Forbidden: Insufficient permissions",
-        });
-      }
+      // // Ensure the JWT role matches the required CENTER role
+      // if (payload.role !== ROLE.CENTER) {
+      //   return done(null, false, {
+      //     message: "Forbidden: Insufficient permissions",
+      //   });
+      // }
 
       return done(null, payload);
     } catch (error) {

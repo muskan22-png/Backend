@@ -2,7 +2,6 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
-import { MaintainerService } from "src/api/Maintainer/maintainer.service";
 import { decodeToken } from "src/common/util/utility";
 import { ExamMaintainerRole } from "src/constants/enums";
 import { MyService as RedisService } from "../../redis/redis.service";
@@ -13,7 +12,7 @@ export class MaintainerJwtStrategy extends PassportStrategy(
   "maintainer"
 ) {
   constructor(
-    private readonly maintainerService: MaintainerService,
+    
     private readonly redisService: RedisService
   ) {
     super({
@@ -46,24 +45,24 @@ export class MaintainerJwtStrategy extends PassportStrategy(
         throw new UnauthorizedException("Token mismatch");
       }
       // Find the maintainer using the ID from the JWT payload
-      const maintainer = await this.maintainerService.findOneById(payload.id);
-      if (!maintainer || maintainer.error) {
-        return done(null, false, {
-          message: "Maintainer not found or inactive",
-        });
-      }
+      // const maintainer = await this.maintainerService.findOneById(payload.id);
+      // if (!maintainer || maintainer.error) {
+      //   return done(null, false, {
+      //     message: "Maintainer not found or inactive",
+      //   });
+      // }
 
-      // Log the role check decision
-      if (
-        ![
-          ExamMaintainerRole.CONTRIBUTORS,
-          ExamMaintainerRole.VALIDATORS,
-        ].includes(payload.role)
-      ) {
-        return done(null, false, {
-          message: "Forbidden: Insufficient permissions",
-        });
-      }
+      // // Log the role check decision
+      // if (
+      //   ![
+      //     ExamMaintainerRole.CONTRIBUTORS,
+      //     ExamMaintainerRole.VALIDATORS,
+      //   ].includes(payload.role)
+      // ) {
+      //   return done(null, false, {
+      //     message: "Forbidden: Insufficient permissions",
+      //   });
+      // }
 
       return done(null, payload);
     } catch (error) {

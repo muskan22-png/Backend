@@ -12,7 +12,6 @@ import { ConfigService } from "@nestjs/config";
 import helmet from "helmet";
 import { json, urlencoded } from "express";
 import { IS_YES_NO_ENUM } from "./constants/enums";
-import { MAINTAINER_GRPC_PACKAGE } from "./grpc-service/proto-buf/maintainer_buf.pb";
 
 declare const module: any;
 

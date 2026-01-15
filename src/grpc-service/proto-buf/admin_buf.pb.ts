@@ -1,7 +1,11 @@
-export interface AdminService {
-  findAdminOne(request: any);
-  findAdminMany(request: any);
-  createMaintainer(request: any);
+
+
+export interface AdminServiceClient {
+    getBlogsList(request: any);
+    getSocialMediaList(request: any);
+    setFee(request: any);
+    getAdminBankAccount(request: any);
+    getAllCurrencies(request: any);
+    getWithdrawsLimitList(request: any);
+    getDefultCurrencyConversions(request: any);
 }
-export const ADMIN_GRPC_SERVICE = "AdminService";
-export const ADMIN_GRPC_PACKAGE = "admin";
